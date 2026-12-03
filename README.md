@@ -55,7 +55,7 @@ Everything else — prompt construction, turning your three question types into 
 
 | Variable | Default | What it does |
 |---|---|---|
-| `TYPESAFE_API_KEY` | *(required)* | Your TypeSafe key, read from the environment. No key is committed to the repo. |
+| `TYPESAFE_API_KEY` | `PASTE-YOUR-TYPESAFE-KEY-HERE` | Your own TypeSafe key, read from the environment. No key is committed to the repo. |
 | `PORT` | `8710` | Port the helper listens on. |
 
 `server.py` ships with the placeholder `PASTE-YOUR-TYPESAFE-KEY-HERE`; export your own key (or put it in a local `.env` you source) to replace it. Don't commit it — `server.log` and `__pycache__/` are already ignored, and the key should never enter the repo at all.
