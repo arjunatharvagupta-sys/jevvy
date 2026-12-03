@@ -1,32 +1,87 @@
-# Jevvy — a friendly face for Jev
+# Jevvy
 
-A user-facing web app for the [Jev](https://docs.typesafe.ai) decision model (TypeSafe AI). Paste text, write plain-language questions, and get concise answers with confidence — no developer terminology or raw request data on the page.
+> A friendly face for a decision model.
 
-## Run it
+Paste something — an email, a review, a support ticket — ask a question in plain English, and get a straight answer with a confidence number. No JSON, no logits, no developer vocabulary on the page.
 
-1. Start the local helper (no installs needed — uses only Python's standard library). Your TypeSafe API key is already embedded in `server.py`:
-   ```bash
-   python3 server.py
-   ```
-   (On this Mac, system `python3` is blocked by an Xcode license, so use the 3.11 install: `~/.local/bin/python3.11 server.py`.)
-2. Open **http://localhost:8710** and go.
-
-To use a different key, set the `TYPESAFE_API_KEY` environment variable instead of editing the file.
+Underneath, it's [Jev](https://docs.typesafe.ai) (TypeSafe AI's System One): a decision model that answers structured questions about text. Jevvy is the human layer over it.
 
 ## What it does
 
-- **Your text** — paste anything: an email, a review, a support ticket.
-- **Your questions** — three kinds, in plain language:
-  - *Yes or no* → shows **Yes/No** with a % sure
-  - *Pick from options I list* → shows the winner 🏆 plus how the options scored
-  - *Rate it on a scale* → shows where it landed 📊 with the odds for each level
-- Friendly error messages for every failure mode (wrong key, out of credits, text too long, rate limit…).
-- The API key stays in `server.py` on your computer — it is never sent to the browser or stored in the page. Keep the file private (it's already git-ignored via `.gitignore` if you add one).
+Three kinds of question, all in normal language:
+
+| You ask | You get |
+|---|---|
+| *"Is this email angry?"* | **Yes / No** with a % confidence |
+| *"Which department should handle this?"* → list your options | The winning option 🏆 plus how every option scored |
+| *"How urgent is this, from low to critical?"* | Where it landed 📊 with the odds for each level |
+
+Beyond the happy path:
+
+- Friendly, specific error messages for every failure mode — wrong key, out of credits, text too long, rate limited.
+- The API key never reaches the browser: `server.py` holds it and forwards requests server-side.
+- Nothing is stored. No database, no logs of your text.
+
+## Run it
+
+Two files matter: `server.py` (a zero-dependency helper) and `index.html` (the whole UI).
+
+```bash
+export TYPESAFE_API_KEY="your-key-here"
+python3 server.py
+```
+
+Then open **http://localhost:8710**.
+
+On this machine the system `python3` is blocked by an unaccepted Xcode license, so a standalone Python install works better:
+
+```bash
+~/.local/bin/python3.11 server.py
+```
+
+No `pip install` — `server.py` uses only the standard library (`http.server`, `urllib`). If the key is missing, the server refuses to start and says so rather than failing silently on the first question.
 
 ## How it works
 
-`server.py` is a tiny zero-dependency helper that does two jobs: serves the page, and forwards each question to `https://api.typesafe.ai/v1/systemone` with your key (TypeSafe's API doesn't allow direct browser calls, so this hop is required). Everything runs locally; nothing is stored.
+```
+Browser ──POST /ask──▶ server.py ──Bearer ${TYPESAFE_API_KEY}──▶ api.typesafe.ai/v1/systemone
+        ◀── JSON ─────┘
+```
 
-## Note on running fully offline
+TypeSafe's API doesn't allow direct browser calls (no CORS, and the key would be exposed), so the helper does exactly two jobs:
 
-Open-source Jev-style models exist (e.g. **Laya**, Apache-2.0) and could be run locally with no API key at all — but that means installing Python ML dependencies and downloading model weights on every user's machine, which is a much heavier setup. The TypeSafe key is free, so the one-line key setup is the lighter path for now.
+1. Serves `index.html` on port 8710.
+2. Forwards each question to `https://api.typesafe.ai/v1/systemone` with your key attached.
+
+Everything else — prompt construction, turning your three question types into the right request shape, and rendering scores back into human language — happens in the page.
+
+## Configuration
+
+| Variable | Default | What it does |
+|---|---|---|
+| `TYPESAFE_API_KEY` | *(required)* | Your TypeSafe key. Read from the environment; nothing is hard-coded in the repo. |
+| `PORT` | `8710` | Port the helper listens on. |
+
+Set the key in your shell, or in a local `.env` you source before starting. Don't commit it — `server.log` and `__pycache__/` are already ignored, and the key should never enter the repo at all.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `server.py` | Static server + authenticated forwarder, standard library only |
+| `index.html` | The entire app — markup, styles, and the request/response logic |
+| `HERE-NOW-README.md` | Notes for the hosted variant, if you deploy it |
+
+## Deploying it somewhere
+
+The helper is a single Python file with no dependencies, so any host that can run a tiny process works: a VPS, Fly.io, Railway, or a home machine behind a tunnel. Put it behind HTTPS and keep `TYPESAFE_API_KEY` in the host's secret store — never in the repo, and never in the page.
+
+If you'd rather not run a server at all, TypeSafe keys can be proxied by a platform that injects the auth header server-side; that's what the sibling project [Jevocado](https://github.com/arjunatharvagupta-sys/jevocado) does with here.now.
+
+## Why not run a model locally?
+
+Open-source Jev-style models exist (e.g. **Laya**, Apache-2.0) and would remove the API key entirely — but they mean installing ML dependencies and downloading weights on every user's machine. For a tool this small, a free key and a 40-line helper is the lighter path. The trade-off is named here so it's a decision, not an accident.
+
+## License
+
+Personal project. Jev / System One is a TypeSafe AI product; this repo is an independent client for it.
