@@ -4,6 +4,8 @@
 
 Paste something — an email, a review, a support ticket — ask a question in plain English, and get a straight answer with a confidence number. No JSON, no logits, no developer vocabulary on the page.
 
+It's a small Python web app: a single-file standard-library server serving one HTML page. Start it, open `localhost`, and it's there.
+
 Underneath, it's [Jev](https://docs.typesafe.ai) (TypeSafe AI's System One): a decision model that answers structured questions about text. Jevvy is the human layer over it.
 
 ## What it does
@@ -32,12 +34,6 @@ python3 server.py
 ```
 
 Then open **http://localhost:8710**.
-
-On this machine the system `python3` is blocked by an unaccepted Xcode license, so a standalone Python install works better:
-
-```bash
-~/.local/bin/python3.11 server.py
-```
 
 No `pip install` — `server.py` uses only the standard library (`http.server`, `urllib`). It starts without a key, but the check happens per request: the first question comes back with a clear "No API key configured" message instead of a silent failure.
 
