@@ -80,7 +80,7 @@ If you'd rather not run a server at all, TypeSafe keys can be proxied by a platf
 
 ## Why not run a model locally?
 
-Open-source Jev-style models exist (e.g. **Laya**, Apache-2.0) and would remove the API key entirely — but they mean installing ML dependencies and downloading weights on every user's machine. For a tool this small, a free key and a 40-line helper is the lighter path. The trade-off is named here so it's a decision, not an accident.
+Open-source Jev-style models exist (e.g. **Laya**, Apache-2.0) and would remove the API key entirely — but they mean installing ML dependencies and downloading weights on every user's machine. For a tool this small, a free key and a single-file helper is the lighter path. The trade-off is named here so it's a decision, not an accident.
 
 ## License
 
