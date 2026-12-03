@@ -4,7 +4,7 @@
 
 Paste something — an email, a review, a support ticket — ask a question in plain English, and get a straight answer with a confidence number. No JSON, no logits, no developer vocabulary on the page.
 
-It's a small Python web app: a single-file standard-library server serving one HTML page. Start it, open `localhost`, and it's there.
+It's a small Python web app: one server file and one HTML page, no build step.
 
 Underneath, it's [Jev](https://docs.typesafe.ai) (TypeSafe AI's System One): a decision model that answers structured questions about text. Jevvy is the human layer over it.
 
@@ -55,7 +55,7 @@ Everything else — prompt construction, turning your three question types into 
 
 | Variable | Default | What it does |
 |---|---|---|
-| `TYPESAFE_API_KEY` | *(required)* | Your TypeSafe key. Read from the environment; nothing is hard-coded in the repo. |
+| `TYPESAFE_API_KEY` | *(required)* | Your TypeSafe key, read from the environment. No key is committed to the repo. |
 | `PORT` | `8710` | Port the helper listens on. |
 
 Set the key in your shell, or in a local `.env` you source before starting. Don't commit it — `server.log` and `__pycache__/` are already ignored, and the key should never enter the repo at all.

@@ -18,19 +18,16 @@ PORT = 8710
 API_URL = "https://api.typesafe.ai/v1/systemone"
 
 # --- TypeSafe API key ------------------------------------------------------
-# Your key is embedded here; you can also override it with the
-# TYPESAFE_API_KEY environment variable.
-API_KEY = os.environ.get(
-    "TYPESAFE_API_KEY",
-    "apikey_2174522aececf4914eb28c999e0af3ad0288_dcacc64da4ca07026dafb14522dbcc5e913a538bf548d6220f6ea007de08e587",
-)
+# Read from the environment. Get a key at https://docs.typesafe.ai, then:
+#   export TYPESAFE_API_KEY="apikey_..."
+API_KEY = os.environ.get("TYPESAFE_API_KEY", "")
 # ----------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # Friendly text for the failure modes a user can actually cause.
 FRIENDLY_ERRORS = {
-    401: "Your API key was not accepted. Check TYPESAFE_API_KEY in server.py.",
+    401: "Your API key was not accepted. Check the TYPESAFE_API_KEY environment variable.",
     402: "Your TypeSafe account is out of credits.",
     403: "This API key is not allowed to use Jev. Check your TypeSafe dashboard.",
     413: "Your text is too long for Jev to read in one go. Try shortening it.",
@@ -76,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, {"friendly": "That request was malformed. Please reload the page."})
 
         if not API_KEY or "PASTE-YOUR" in API_KEY:
-            return self._send(500, {"friendly": "No API key configured. Add your TypeSafe key to server.py (API_KEY) and restart."})
+            return self._send(500, {"friendly": "No API key configured. Set TYPESAFE_API_KEY and restart the server."})
 
         body = json.dumps(payload).encode()
         req = urllib.request.Request(
