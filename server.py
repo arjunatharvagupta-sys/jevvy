@@ -20,7 +20,8 @@ API_URL = "https://api.typesafe.ai/v1/systemone"
 # --- TypeSafe API key ------------------------------------------------------
 # Read from the environment. Get a key at https://docs.typesafe.ai, then:
 #   export TYPESAFE_API_KEY="apikey_..."
-API_KEY = os.environ.get("TYPESAFE_API_KEY", "PASTE-YOUR-TYPESAFE-KEY-HERE")
+KEY_PLACEHOLDER = "PASTE-YOUR-TYPESAFE-KEY-HERE"
+API_KEY = os.environ.get("TYPESAFE_API_KEY", KEY_PLACEHOLDER)
 # ----------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -72,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, json.JSONDecodeError):
             return self._send(400, {"friendly": "That request was malformed. Please reload the page."})
 
-        if not API_KEY or "PASTE-YOUR" in API_KEY:
+        if not API_KEY or API_KEY == KEY_PLACEHOLDER:
             return self._send(500, {"friendly": "No API key configured. Set TYPESAFE_API_KEY and restart the server."})
 
         body = json.dumps(payload).encode()
