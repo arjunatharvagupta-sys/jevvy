@@ -20,7 +20,7 @@ API_URL = "https://api.typesafe.ai/v1/systemone"
 # --- TypeSafe API key ------------------------------------------------------
 # Read from the environment. Get a key at https://docs.typesafe.ai, then:
 #   export TYPESAFE_API_KEY="apikey_..."
-API_KEY = os.environ.get("TYPESAFE_API_KEY", "")
+API_KEY = os.environ.get("TYPESAFE_API_KEY", "PASTE-YOUR-TYPESAFE-KEY-HERE")
 # ----------------------------------------------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))

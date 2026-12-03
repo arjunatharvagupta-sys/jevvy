@@ -29,7 +29,7 @@ Beyond the happy path:
 Two files matter: `server.py` (a zero-dependency helper) and `index.html` (the whole UI).
 
 ```bash
-export TYPESAFE_API_KEY="your-key-here"
+export TYPESAFE_API_KEY="your-key-here"   # get one at https://docs.typesafe.ai
 python3 server.py
 ```
 
@@ -58,7 +58,7 @@ Everything else — prompt construction, turning your three question types into 
 | `TYPESAFE_API_KEY` | *(required)* | Your TypeSafe key, read from the environment. No key is committed to the repo. |
 | `PORT` | `8710` | Port the helper listens on. |
 
-Set the key in your shell, or in a local `.env` you source before starting. Don't commit it — `server.log` and `__pycache__/` are already ignored, and the key should never enter the repo at all.
+`server.py` ships with the placeholder `PASTE-YOUR-TYPESAFE-KEY-HERE`; export your own key (or put it in a local `.env` you source) to replace it. Don't commit it — `server.log` and `__pycache__/` are already ignored, and the key should never enter the repo at all.
 
 ## Files
 
