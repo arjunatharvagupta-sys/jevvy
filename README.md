@@ -39,7 +39,7 @@ On this machine the system `python3` is blocked by an unaccepted Xcode license, 
 ~/.local/bin/python3.11 server.py
 ```
 
-No `pip install` — `server.py` uses only the standard library (`http.server`, `urllib`). If the key is missing, the server refuses to start and says so rather than failing silently on the first question.
+No `pip install` — `server.py` uses only the standard library (`http.server`, `urllib`). It starts without a key, but the check happens per request: the first question comes back with a clear "No API key configured" message instead of a silent failure.
 
 ## How it works
 
